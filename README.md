@@ -1,4 +1,3 @@
-# Trams Assignment
 
 A responsive webpage built from a Figma design using React and Vite.
 
@@ -74,11 +73,11 @@ trams-assignment/
 
 ## Features
 
-- ✨ Fast development with Vite's HMR
-- 🎨 Responsive design from Figma prototype
-- 🔍 ESLint configured for code quality
-- ⚡ Optimized production builds
-- 📱 Mobile-friendly layout
+-  Fast development with Vite's HMR
+-  Responsive design from Figma prototype
+-  ESLint configured for code quality
+-  Optimized production builds
+-  Mobile-friendly layout
 
 ## Available Scripts
 
@@ -87,22 +86,7 @@ trams-assignment/
 - `npm run preview` - Preview production build
 - `npm run lint` - Run ESLint
 
-## ESLint Configuration
-
-The project includes basic ESLint rules. For production applications with TypeScript, consider enabling type-aware lint rules. See the [ESLint configuration guide](https://github.com/vitejs/vite/tree/main/packages/create-vite) for more details.
-
-## React Compiler
-
-The React Compiler is not enabled by default due to its impact on development and build performance. To enable it, refer to the [React Compiler Installation guide](https://react.dev/learn/react-compiler/installation).
 
 ## Contributing
 
 Feel free to submit issues and enhancement requests!
-
-## License
-
-This project is open source and available under the MIT License.
-
----
-
-**Built from Figma Design** - See the design specifications in the project documentation or design assets folder.
