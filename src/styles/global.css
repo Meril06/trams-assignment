@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --black: #0d0d0d;
+  --white: #ffffff;
+  --off-white: #f8f8f6;
+  --light-green: #c8d8c8;
+  --green-bg: #d6e5d6;
+  --highlight-yellow: #e8f5a0;
+  --highlight-pink: #f9c4d2;
+  --highlight-green: #b8e0b8;
+  --accent-red: #e8453c;
+  --accent-purple: #7c5cbf;
+  --text-dark: #111111;
+  --text-body: #444444;
+  --text-light: #888888;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --max-width: 1200px;
+  --section-pad: 100px 0;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  position: relative;
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  background:
+    radial-gradient(circle at top left, rgba(232, 245, 160, 0.22), transparent 30%),
+    radial-gradient(circle at right 15%, rgba(124, 92, 191, 0.14), transparent 26%),
+    linear-gradient(180deg, #ffffff 0%, #fafaf7 100%);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 999px;
+  filter: blur(80px);
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: -1;
+  animation: ambient-drift 18s var(--ease-out) infinite alternate;
+}
+
+body::before {
+  top: -8rem;
+  left: -7rem;
+  background: rgba(200, 216, 200, 0.55);
+}
+
+body::after {
+  right: -8rem;
+  bottom: -10rem;
+  background: rgba(124, 92, 191, 0.26);
+  animation-duration: 22s;
+}
+
+.app {
+  position: relative;
+  isolation: isolate;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 760ms var(--ease-out), transform 760ms var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a,
+button,
+img,
+svg,
+.hero__photo-wrap,
+.services__item,
+.footer__link,
+.about__link,
+.progress__link {
+  transition: transform 240ms var(--ease-out), color 240ms var(--ease-out),
+    opacity 240ms var(--ease-out), box-shadow 240ms var(--ease-out),
+    background-color 240ms var(--ease-out), border-color 240ms var(--ease-out);
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.underline-wave {
+  text-decoration: underline wavy currentColor;
+  text-underline-offset: 0.18em;
+}
+
+.section-animate {
+  animation: section-rise 900ms var(--ease-out) both;
+}
+
+@keyframes section-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-soft {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes drift-x {
+  from {
+    transform: translate3d(-8px, 0, 0) rotate(-2deg);
+  }
+  to {
+    transform: translate3d(8px, 10px, 0) rotate(3deg);
+  }
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(20px, 14px, 0) scale(1.08);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.highlight-yellow {
+  background: var(--highlight-yellow);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+.highlight-pink {
+  background: var(--highlight-pink);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+.highlight-green {
+  background: var(--highlight-green);
+  padding: 0 4px;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+}

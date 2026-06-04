@@ -1,0 +1,107 @@
+.hero {
+  padding: 100px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero__inner {
+  position: relative;
+}
+
+.hero__shape {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.hero__shape--purple {
+  top: -10px;
+  right: 8%;
+  width: 120px;
+  height: 120px;
+  border-radius: 40% 60% 55% 45%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(124, 92, 191, 0.15) 35%, rgba(124, 92, 191, 0.7));
+  filter: blur(1px);
+  animation: float-soft 5.5s ease-in-out infinite alternate;
+}
+
+.hero__shape--squiggle {
+  left: 10%;
+  bottom: 30px;
+  width: 180px;
+  height: 36px;
+  border: 2px solid rgba(232, 69, 60, 0.7);
+  border-color: transparent transparent rgba(232, 69, 60, 0.7) transparent;
+  border-radius: 50%;
+  transform: rotate(-10deg);
+  animation: drift-x 6s ease-in-out infinite alternate;
+}
+
+.hero__heading {
+  font-size: clamp(3rem, 7vw, 6rem);
+  line-height: 1.1;
+  font-weight: 700;
+  animation: section-rise 900ms var(--ease-out) both;
+}
+
+.hero__subtext {
+  margin-top: 2rem;
+  color: #666;
+  font-size: 1.1rem;
+  animation: section-rise 900ms var(--ease-out) 120ms both;
+}
+
+.hero__photos {
+  position: relative;
+  height: 500px;
+  margin-top: 4rem;
+}
+
+.hero__photo-wrap {
+  position: absolute;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.16);
+  animation: float-soft 4.8s ease-in-out infinite alternate;
+}
+
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__photo-wrap:hover {
+  transform: translateY(-8px) scale(1.04);
+}
+
+.hero__photo-wrap--sm {
+  width: 90px;
+  height: 90px;
+}
+
+.hero__photo-wrap--md {
+  width: 120px;
+  height: 120px;
+}
+
+.hero__photo-wrap--lg {
+  width: 150px;
+  height: 150px;
+}
+
+.hero__photo-wrap:nth-child(2n) {
+  animation-duration: 5.8s;
+}
+
+.hero__photo-wrap:nth-child(3n) {
+  animation-duration: 6.4s;
+}
+
+.pos-1 { top: 0; left: 10%; }
+.pos-2 { top: 50px; right: 12%; }
+.pos-3 { top: 200px; left: 15%; }
+.pos-4 { top: 250px; right: 20%; }
+.pos-5 { bottom: 30px; left: 30%; }
+.pos-6 { bottom: 0; right: 30%; }

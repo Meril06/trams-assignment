@@ -1,0 +1,87 @@
+.progress {
+  padding: 100px 0;
+}
+
+.progress__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.progress__visual,
+.progress__text {
+  position: relative;
+  animation: section-rise 850ms var(--ease-out) both;
+}
+
+.progress__text {
+  animation-delay: 100ms;
+}
+
+.progress__img-wrap {
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.12);
+}
+
+.progress__img {
+  width: 100%;
+  display: block;
+  transition: transform 520ms var(--ease-out);
+}
+
+.progress__img-wrap:hover .progress__img {
+  transform: scale(1.05);
+}
+
+.progress__triangle {
+  width: 40px;
+  height: 40px;
+  background: #ff5f56;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  position: absolute;
+  animation: float-soft 4.6s ease-in-out infinite alternate;
+}
+
+.progress__triangle--1 {
+  top: -18px;
+  left: 14px;
+}
+
+.progress__triangle--2 {
+  right: 12px;
+  bottom: -14px;
+  animation-duration: 5.4s;
+}
+
+.progress__heading {
+  font-size: 3rem;
+}
+
+.progress__body {
+  margin: 1.5rem 0;
+  color: #666;
+}
+
+.progress__link {
+  text-decoration: none;
+  color: #111;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.progress__link:hover {
+  transform: translateX(4px);
+}
+
+.progress__link-line {
+  width: 38px;
+  height: 2px;
+  background: linear-gradient(90deg, #111, #e8453c);
+  display: inline-block;
+  transform-origin: left;
+  animation: draw-line 1.4s ease-in-out infinite alternate;
+}
